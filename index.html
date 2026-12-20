@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #080b0e url('bg.jpg') no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+        }
+        .status-box {
+            position: absolute;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 540px;
+            text-align: center;
+            background: rgba(10, 14, 18, 0.75);
+            padding: 14px 20px;
+            border-radius: 4px;
+            border: 1px solid rgba(52, 235, 232, 0.25);
+        }
+        #status {
+            font-size: 14px;
+            color: #e2e8f0;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .bar-bg {
+            width: 100%;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.15);
+            overflow: hidden;
+        }
+        #bar-fill {
+            width: 15%;
+            height: 100%;
+            background: #34ebe8;
+            box-shadow: 0 0 10px #34ebe8;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="status-box">
+        <div id="status">Подключение к сектору...</div>
+        <div class="bar-bg"><div id="bar-fill"></div></div>
+    </div>
+
+    <script>
+        var totalFiles = 0;
+        var neededFiles = 0;
+
+        function SetStatusChanged(status) {
+            document.getElementById("status").innerText = status;
+        }
+        function SetFilesTotal(total) {
+            totalFiles = total;
+            updateProgress();
+        }
+        function SetFilesNeeded(needed) {
+            neededFiles = needed;
+            updateProgress();
+        }
+        function updateProgress() {
+            if (totalFiles > 0) {
+                var pct = Math.min(100, Math.max(10, Math.round(((totalFiles - neededFiles) / totalFiles) * 100)));
+                document.getElementById("bar-fill").style.width = pct + "%";
+            }
+        }
+    </script>
+</body>
+</html>
